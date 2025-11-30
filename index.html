@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ключи к психологическому благополучию | 9 класс</title>
+    <style>
+        :root {
+            --primary: #2563eb;    --secondary: #1e40af;
+            --accent: #f59e0b;     --success: #10b981;
+            --error: #ef4444;      --bg: #f3f4f6;
+            --text: #1f2937;       --touch-target: 44px;
+            --card-bg: #ffffff;    --shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+            padding: 1rem;
+        }
+
+        /* MOBILE-FIRST STYLES */
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .progress-container {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            height: 8px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: var(--accent);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .questions-counter {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 0.5rem;
+            padding: 4px 12px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        .section {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        h2 { font-size: 1.3rem; margin: 1.5rem 0 1rem 0; color: var(--primary); }
+        h3 { font-size: 1.1rem; margin: 1rem 0 0.5rem 0; color: var(--secondary); }
+
+        ul, ol {
+            margin: 0.5rem 0 0.5rem 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .theory-content {
+            font-size: 0.95rem;
+        }
+
+        /* TASK STYLES */
+        .task-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .task-card.correct {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .task-card.incorrect {
+            border-color: var(--error);
+            background: rgba(239, 68, 68, 0.05);
+        }
+
+        .task-question {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        /* BUTTON STYLES */
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            min-height: var(--touch-target);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin: 0.5rem 0;
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+        }
+
+        .btn-success {
+            background: var(--success);
+        }
+
+        /* OPTION STYLES */
+        .option {
+            background: var(--bg);
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            border: 2px solid transparent;
+            min-height: var(--touch-target);
+            display: flex;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover {
+            background: #e5e7eb;
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        .option.correct-answer {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .option.incorrect-answer {
+            border-color: var(--error);
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .option input {
+            margin-right: 0.75rem;
+        }
+
+        /* INPUT STYLES */
+        .input-answer {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #d1d5db;
+            border-radius: 12px;
+            font-size: 1rem;
+            min-height: var(--touch-target);
+            margin-bottom: 1rem;
+        }
+
+        .input-answer:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* MATCHING STYLES */
+        .matching-mobile {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .match-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .match-item {
+            background: var(--bg);
+            padding: 1rem;
+            border-radius: 12px;
+            min-height: var(--touch-target);
+            display: flex;
+            align-items: center;
+        }
+
+        .match-select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #d1d5db;
+            border-radius: 12px;
+            background: white;
+            min-height: var(--touch-target);
+            font-size: 1rem;
+        }
+
+        /* ORDERING STYLES */
+        .ordering-mobile {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .ordering-item {
+            background: var(--bg);
+            padding: 1rem;
+            border-radius: 12px;
+            min-height: var(--touch-target);
+            display: flex;
+            align-items: center;
+            cursor: grab;
+            border: 2px dashed #d1d5db;
+        }
+
+        .ordering-item:active {
+            cursor: grabbing;
+        }
+
+        .ordering-item.dragging {
+            opacity: 0.5;
+        }
+
+        .order-number {
+            background: var(--primary);
+            color: white;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-weight: 600;
+        }
+
+        /* RESULTS STYLES */
+        .results {
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: conic-gradient(var(--success) 0% 0%, var(--bg) 0% 100%);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .score-inner {
+            width: 90px;
+            height: 90px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .type-stats {
+            margin: 1.5rem 0;
+        }
+
+        .type-stat {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            padding: 0.5rem;
+            background: var(--bg);
+            border-radius: 8px;
+        }
+
+        .type-name {
+            flex: 1;
+            font-size: 0.9rem;
+        }
+
+        .type-percentage {
+            font-weight: 600;
+            margin: 0 1rem;
+            min-width: 3rem;
+        }
+
+        .type-bar {
+            flex: 2;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .type-bar-fill {
+            height: 100%;
+            background: var(--primary);
+            transition: width 0.5s ease;
+        }
+
+        /* FEEDBACK STYLES */
+        .feedback {
+            padding: 1rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .feedback.correct {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--success);
+            display: block;
+        }
+
+        .feedback.incorrect {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid var(--error);
+            display: block;
+        }
+
+        /* DESKTOP STYLES */
+        @media (min-width: 769px) {
+            .container {
+                max-width: 600px;
+            }
+
+            .match-row {
+                grid-template-columns: 1fr 1.5fr;
+            }
+
+            .btn {
+                width: auto;
+                min-width: 140px;
+            }
+
+            .button-group {
+                display: flex;
+                gap: 1rem;
+                justify-content: center;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                max-width: 700px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 1. ШАПКА С ПРОГРЕСС-БАРОМ -->
+        <header class="header">
+            <h1>Ключи к психологическому благополучию</h1>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="questions-counter" id="questionsCounter"></div>
+        </header>
+
+        <!-- 2. ТЕОРЕТИЧЕСКИЙ РАЗДЕЛ -->
+        <section class="section" id="theorySection">
+            <div class="theory-content">
+                <h2>Что такое психологическое благополучие?</h2>
+                <p>Это состояние, при котором человек чувствует себя счастливым, реализованным и способным справляться с жизненными трудностями.</p>
+
+                <h3>🔑 Ключ 1: Внутренний рост и развитие</h3>
+                <ul>
+                    <li><strong>Позитивное мышление</strong> - умение видеть возможности</li>
+                    <li><strong>Самоанализ</strong> - понимание своих сильных сторон</li>
+                    <li><strong>Постановка целей</strong> - четкое видение своего пути</li>
+                </ul>
+
+                <h3>🧘‍♂️ Ключ 2: Управление стрессом</h3>
+                <ul>
+                    <li>Техника дыхания "4-7-8"</li>
+                    <li>Регулярная физическая активность</li>
+                    <li>Здоровое питание и сон</li>
+                </ul>
+
+                <h3>🌱 Ключ 3: Осознанность</h3>
+                <p>Умение жить "здесь и сейчас", не погружаясь в прошлые обиды или будущие тревоги.</p>
+
+                <h3>👥 Ключ 4: Социальная поддержка</h3>
+                <p>Близкие отношения и социальные связи - важнейший фактор счастливой жизни.</p>
+            </div>
+            <button class="btn btn-accent" onclick="startLesson()">Начать практику</button>
+        </section>
+
+        <!-- 3. ИНТЕРАКТИВНЫЕ ЗАДАНИЯ -->
+        <section class="section" id="tasksSection" style="display: none;">
+            <div id="tasksContainer"></div>
+            <div class="button-group">
+                <button class="btn" onclick="checkAnswers()">Проверить ответы</button>
+                <button class="btn btn-accent" onclick="showResults()">Завершить урок</button>
+            </div>
+        </section>
+
+        <!-- 4. СИСТЕМА ОЦЕНКИ РЕЗУЛЬТАТОВ -->
+        <section class="section results" id="resultsSection" style="display: none;">
+            <div class="score-circle">
+                <div class="score-inner" id="scoreValue">0%</div>
+            </div>
+            <h2 id="gradeTitle">Результаты</h2>
+            <p id="scoreDetails">0/0 заданий · 0/0 баллов</p>
+            <p id="gradeComment" style="margin: 1rem 0;"></p>
+            
+            <div class="type-stats" id="typeStatistics"></div>
+            
+            <div class="button-group">
+                <button class="btn" onclick="restartLesson()">Пройти ещё раз</button>
+                <button class="btn btn-success" onclick="showTheory()">Повторить теорию</button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        'use strict';
+
+        // ДАННЫЕ УРОКА
+        const lessonData = {
+            title: "Ключи к психологическому благополучию",
+            subtitle: "Секреты психического здоровья и счастливой жизни",
+            theory: document.getElementById('theorySection').innerHTML,
+            
+            // БАНК ИЗ 17 ЗАДАНИЙ (будет автоматически выбрано 8-10)
+            tasksBank: [
+                // ОДИНОЧНЫЙ ВЫБОР (4 задания)
+                {
+                    type: "single",
+                    question: "Что является основой психологического благополучия?",
+                    options: [
+                        "Материальное богатство",
+                        "Внутренний рост и саморазвитие", 
+                        "Популярность в социальных сетях",
+                        "Отсутствие проблем"
+                    ],
+                    correct: 1,
+                    points: 10,
+                    explanation: "Именно внутренний рост и саморазвитие создают прочную основу для психологического благополучия."
+                },
+                {
+                    type: "single", 
+                    question: "Какая техника помогает управлять стрессом через дыхание?",
+                    options: [
+                        "Техника '4-7-8'",
+                        "Глубокий вдох",
+                        "Быстрое дыхание", 
+                        "Задержка дыхания"
+                    ],
+                    correct: 0,
+                    points: 10,
+                    explanation: "Техника '4-7-8' (вдох на 4, задержка на 7, выдох на 8) эффективно снижает стресс."
+                },
+                {
+                    type: "single",
+                    question: "Что означает понятие 'осознанность'?",
+                    options: [
+                        "Жизнь в будущем",
+                        "Постоянное планирование",
+                        "Жизнь 'здесь и сейчас'",
+                        "Анализ прошлых ошибок"
+                    ],
+                    correct: 2,
+                    points: 10,
+                    explanation: "Осознанность - это практика полного присутствия в текущем моменте."
+                },
+                {
+                    type: "single",
+                    question: "Как социальная поддержка влияет на здоровье?",
+                    options: [
+                        "Не влияет существенно",
+                        "Снижает риск заболеваний",
+                        "Увеличивает стресс",
+                        "Мешает личному развитию"
+                    ],
+                    correct: 1,
+                    points: 10,
+                    explanation: "Социальная поддержка укрепляет иммунную систему и снижает риск многих заболеваний."
+                },
+
+                // МНОЖЕСТВЕННЫЙ ВЫБОР (3 задания)
+                {
+                    type: "multiple",
+                    question: "Какие элементы включают в себя внутренний рост?",
+                    options: [
+                        "Позитивное мышление",
+                        "Самоанализ", 
+                        "Постановка целей",
+                        "Критика других людей"
+                    ],
+                    correct: [0, 1, 2],
+                    points: 15,
+                    explanation: "Внутренний рост включает позитивное мышление, самоанализ и постановку целей."
+                },
+                {
+                    type: "multiple",
+                    question: "Какие способы помогают управлять стрессом?",
+                    options: [
+                        "Физические упражнения",
+                        "Здоровое питание",
+                        "Релаксация",
+                        "Изоляция от людей"
+                    ],
+                    correct: [0, 1, 2],
+                    points: 15,
+                    explanation: "Физические упражнения, здоровое питание и релаксация - эффективные способы управления стрессом."
+                },
+                {
+                    type: "multiple",
+                    question: "Что дает социальная поддержка?",
+                    options: [
+                        "Чувство принадлежности",
+                        "Эмоциональную поддержку",
+                        "Практическую помощь", 
+                        "Увеличение стресса"
+                    ],
+                    correct: [0, 1, 2],
+                    points: 15,
+                    explanation: "Социальная поддержка дает чувство принадлежности, эмоциональную и практическую помощь."
+                },
+
+                // ВВОД ОТВЕТА (3 задания)
+                {
+                    type: "input",
+                    question: "Как называется техника дыхания для снятия стресса: вдох на 4 счета, задержка на 7, выдох на 8?",
+                    correct: ["4-7-8", "техника 4-7-8", "4 7 8"],
+                    points: 10,
+                    explanation: "Правильно! Это техника дыхания '4-7-8'."
+                },
+                {
+                    type: "input", 
+                    question: "Что означает умение жить 'здесь и сейчас'?",
+                    correct: ["осознанность", "осознанность", "внимательность", "майндфулнес"],
+                    points: 10,
+                    explanation: "Верно! Это называется осознанностью или практикой присутствия в текущем моменте."
+                },
+                {
+                    type: "input",
+                    question: "Как называется процесс понимания своих сильных и слабых сторон?",
+                    correct: ["самоанализ", "рефлексия", "самопознание"],
+                    points: 10,
+                    explanation: "Правильно! Это самоанализ или рефлексия."
+                },
+
+                // СООТВЕТСТВИЕ (3 задания)
+                {
+                    type: "matching-mobile",
+                    question: "Соотнесите ключи благополучия с их описанием:",
+                    left: ["Внутренний рост", "Управление стрессом", "Социальная поддержка"],
+                    right: [
+                        "Техники релаксации и дыхания",
+                        "Развитие личности и постановка целей", 
+                        "Близкие отношения и общение"
+                    ],
+                    correct: [1, 0, 2],
+                    points: 20,
+                    explanation: "Внутренний рост - развитие личности, Управление стрессом - техники релаксации, Социальная поддержка - близкие отношения."
+                },
+                {
+                    type: "matching-mobile",
+                    question: "Соотнесите понятия с их значениями:",
+                    left: ["Позитивное мышление", "Самоанализ", "Осознанность"],
+                    right: [
+                        "Умение видеть возможности",
+                        "Понимание своих сильных сторон",
+                        "Жизнь в текущем моменте"
+                    ],
+                    correct: [0, 1, 2],
+                    points: 20,
+                    explanation: "Все соответствия установлены верно!"
+                },
+                {
+                    type: "matching-mobile", 
+                    question: "Соотнесите практики с их пользой:",
+                    left: ["Дыхание 4-7-8", "Физические упражнения", "Социальные связи"],
+                    right: [
+                        "Снижение стресса и тревоги",
+                        "Улучшение настроения и здоровья",
+                        "Профилактика одиночества"
+                    ],
+                    correct: [0, 1, 2],
+                    points: 20,
+                    explanation: "Каждая практика приносит свою уникальную пользу для благополучия."
+                },
+
+                // ВЕРНО/НЕВЕРНО (2 задания)
+                {
+                    type: "true_false",
+                    question: "Психическое здоровье - это просто отсутствие психических заболеваний.",
+                    correct: false,
+                    points: 5,
+                    explanation: "Неверно. Психическое здоровье - это состояние благополучия, а не просто отсутствие болезней."
+                },
+                {
+                    type: "true_false",
+                    question: "Социальная поддержка может продлить жизнь и улучшить её качество.",
+                    correct: true, 
+                    points: 5,
+                    explanation: "Верно! Исследования подтверждают, что социальные связи положительно влияют на долголетие."
+                },
+
+                // УПОРЯДОЧИВАНИЕ (2 задания)
+                {
+                    type: "ordering-mobile",
+                    question: "Расставьте этапы техники дыхания 4-7-8 в правильном порядке:",
+                    items: ["Задержка дыхания на 7 счетов", "Медленный выдох на 8 счетов", "Глубокий вдох на 4 счета"],
+                    correctOrder: [2, 0, 1],
+                    points: 15,
+                    explanation: "Правильный порядок: Вдох на 4 → Задержка на 7 → Выдох на 8"
+                },
+                {
+                    type: "ordering-mobile",
+                    question: "Расставьте элементы психологического благополучия по важности (от основного):",
+                    items: ["Социальная поддержка", "Внутренний рост", "Управление стрессом"],
+                    correctOrder: [1, 2, 0],
+                    points: 15,
+                    explanation: "Внутренний рост - основа, затем управление стрессом, и социальная поддержка."
+                }
+            ]
+        };
+
+        // ПЕРЕМЕННЫЕ СОСТОЯНИЯ
+        let currentTasks = [];
+        let questionsCount = 0;
+        let currentTaskIndex = 0;
+
+        // СИСТЕМА АВТОМАТИЧЕСКОГО ПОДБОРА ВОПРОСОВ
+        function selectRandomTasks() {
+            const targetCount = getRandomCount(8, 10);
+            const selectedTasks = [];
+            
+            const tasksByType = groupTasksByType(lessonData.tasksBank);
+            const typeDistribution = calculateTypeDistribution(targetCount, tasksByType);
+            
+            Object.keys(typeDistribution).forEach(type => {
+                const needed = typeDistribution[type];
+                const available = tasksByType[type] || [];
+                
+                if (available.length > 0) {
+                    const shuffled = [...available].sort(() => Math.random() - 0.5);
+                    const selected = shuffled.slice(0, needed);
+                    selectedTasks.push(...selected);
+                }
+            });
+            
+            if (selectedTasks.length < targetCount) {
+                const remainingTasks = lessonData.tasksBank.filter(task => 
+                    !selectedTasks.includes(task)
+                );
+                const additionalNeeded = targetCount - selectedTasks.length;
+                const additional = getRandomTasks(remainingTasks, additionalNeeded);
+                selectedTasks.push(...additional);
+            }
+            
+            return shuffleArray(selectedTasks).slice(0, targetCount);
+        }
+
+        function getRandomCount(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function groupTasksByType(tasks) {
+            return tasks.reduce((groups, task) => {
+                const type = task.type;
+                if (!groups[type]) groups[type] = [];
+                groups[type].push(task);
+                return groups;
+            }, {});
+        }
+
+        function calculateTypeDistribution(totalCount, tasksByType) {
+            const types = Object.keys(tasksByType);
+            const distribution = {};
+            
+            types.forEach(type => {
+                distribution[type] = 1;
+            });
+            
+            const remainingSlots = totalCount - types.length;
+            
+            if (remainingSlots > 0) {
+                let assigned = 0;
+                while (assigned < remainingSlots) {
+                    let maxAvailableType = null;
+                    let maxAvailableCount = 0;
+                    
+                    types.forEach(type => {
+                        const available = tasksByType[type].length;
+                        const currentlyAssigned = distribution[type];
+                        const canAssignMore = currentlyAssigned < available;
+                        
+                        if (canAssignMore && available > maxAvailableCount) {
+                            maxAvailableType = type;
+                            maxAvailableCount = available;
+                        }
+                    });
+                    
+                    if (maxAvailableType) {
+                        distribution[maxAvailableType]++;
+                        assigned++;
+                    } else {
+                        break;
+                    }
+                }
+            }
+            
+            return distribution;
+        }
+
+        function getRandomTasks(tasks, count) {
+            const shuffled = [...tasks].sort(() => Math.random() - 0.5);
+            return shuffled.slice(0, count);
+        }
+
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        // ОСНОВНЫЕ ФУНКЦИИ УРОКА
+        function startLesson() {
+            document.getElementById('theorySection').style.display = 'none';
+            document.getElementById('tasksSection').style.display = 'block';
+            
+            currentTasks = selectRandomTasks();
+            questionsCount = currentTasks.length;
+            
+            updateQuestionsCounter();
+            renderTasks();
+            updateProgressBar();
+        }
+
+        function updateQuestionsCounter() {
+            const counterElement = document.getElementById('questionsCounter');
+            counterElement.textContent = `Вопросов: ${questionsCount} из ${lessonData.tasksBank.length}`;
+        }
+
+        function updateProgressBar() {
+            const progress = ((currentTaskIndex + 1) / questionsCount) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+        }
+
+        function renderTasks() {
+            const container = document.getElementById('tasksContainer');
+            container.innerHTML = '';
+            
+            currentTasks.forEach((task, index) => {
+                const taskElement = createTaskElement(task, index);
+                container.appendChild(taskElement);
+            });
+        }
+
+        function createTaskElement(task, index) {
+            const taskDiv = document.createElement('div');
+            taskDiv.className = 'task-card';
+            taskDiv.innerHTML = `<div class="task-question">${index + 1}. ${task.question}</div>`;
+            
+            switch (task.type) {
+                case 'single':
+                    taskDiv.appendChild(createSingleChoiceTask(task, index));
+                    break;
+                case 'multiple':
+                    taskDiv.appendChild(createMultipleChoiceTask(task, index));
+                    break;
+                case 'input':
+                    taskDiv.appendChild(createInputTask(task, index));
+                    break;
+                case 'matching-mobile':
+                    taskDiv.appendChild(createMatchingTask(task, index));
+                    break;
+                case 'true_false':
+                    taskDiv.appendChild(createTrueFalseTask(task, index));
+                    break;
+                case 'ordering-mobile':
+                    taskDiv.appendChild(createOrderingTask(task, index));
+                    break;
+            }
+            
+            return taskDiv;
+        }
+
+        // ФУНКЦИИ СОЗДАНИЯ ЗАДАНИЙ (реализация для каждого типа)
+        function createSingleChoiceTask(task, index) {
+            const container = document.createElement('div');
+            const shuffledOptions = shuffleArray([...task.options]);
+            
+            shuffledOptions.forEach((option, optionIndex) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.innerHTML = `
+                    <input type="radio" name="task-${index}" value="${optionIndex}" id="opt-${index}-${optionIndex}">
+                    <label for="opt-${index}-${optionIndex}">${option}</label>
+                `;
+                optionDiv.onclick = () => selectSingleOption(optionDiv, index, optionIndex);
+                container.appendChild(optionDiv);
+            });
+            
+            return container;
+        }
+
+        function selectSingleOption(optionElement, taskIndex, optionIndex) {
+            const task = currentTasks[taskIndex];
+            const options = optionElement.parentElement.querySelectorAll('.option');
+            
+            options.forEach(opt => opt.classList.remove('selected'));
+            optionElement.classList.add('selected');
+            
+            task.userAnswer = optionIndex;
+        }
+
+        function createMultipleChoiceTask(task, index) {
+            const container = document.createElement('div');
+            const shuffledOptions = shuffleArray([...task.options]);
+            
+            shuffledOptions.forEach((option, optionIndex) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.innerHTML = `
+                    <input type="checkbox" name="task-${index}" value="${optionIndex}" id="opt-${index}-${optionIndex}">
+                    <label for="opt-${index}-${optionIndex}">${option}</label>
+                `;
+                optionDiv.onclick = () => toggleMultipleOption(optionDiv, index, optionIndex);
+                container.appendChild(optionDiv);
+            });
+            
+            return container;
+        }
+
+        function toggleMultipleOption(optionElement, taskIndex, optionIndex) {
+            const task = currentTasks[taskIndex];
+            if (!task.userAnswer) task.userAnswer = [];
+            
+            const isSelected = optionElement.classList.contains('selected');
+            
+            if (isSelected) {
+                optionElement.classList.remove('selected');
+                task.userAnswer = task.userAnswer.filter(val => val !== optionIndex);
+            } else {
+                optionElement.classList.add('selected');
+                task.userAnswer.push(optionIndex);
+            }
+        }
+
+        function createInputTask(task, index) {
+            const container = document.createElement('div');
+            container.innerHTML = `
+                <input type="text" class="input-answer" placeholder="Введите ваш ответ..." 
+                       oninput="currentTasks[${index}].userAnswer = this.value.toLowerCase().trim()">
+            `;
+            return container;
+        }
+
+        function createMatchingTask(task, index) {
+            const container = document.createElement('div');
+            container.className = 'matching-mobile';
+            
+            task.left.forEach((leftItem, leftIndex) => {
+                const row = document.createElement('div');
+                row.className = 'match-row';
+                
+                const leftDiv = document.createElement('div');
+                leftDiv.className = 'match-item';
+                leftDiv.textContent = leftItem;
+                
+                const select = document.createElement('select');
+                select.className = 'match-select';
+                select.innerHTML = `<option value="">Выберите соответствие</option>`;
+                
+                const shuffledRight = shuffleArray([...task.right]);
+                shuffledRight.forEach((rightItem, rightIndex) => {
+                    select.innerHTML += `<option value="${rightIndex}">${rightItem}</option>`;
+                });
+                
+                select.onchange = (e) => {
+                    currentTasks[index].userAnswer = currentTasks[index].userAnswer || [];
+                    currentTasks[index].userAnswer[leftIndex] = parseInt(e.target.value);
+                };
+                
+                row.appendChild(leftDiv);
+                row.appendChild(select);
+                container.appendChild(row);
+            });
+            
+            return container;
+        }
+
+        function createTrueFalseTask(task, index) {
+            const container = document.createElement('div');
+            container.innerHTML = `
+                <div class="option" onclick="selectTrueFalse(${index}, true)">✅ Верно</div>
+                <div class="option" onclick="selectTrueFalse(${index}, false)">❌ Неверно</div>
+            `;
+            return container;
+        }
+
+        function selectTrueFalse(taskIndex, value) {
+            currentTasks[taskIndex].userAnswer = value;
+            
+            const options = document.querySelectorAll(`#tasksContainer .task-card:nth-child(${taskIndex + 1}) .option`);
+            options.forEach(opt => opt.classList.remove('selected'));
+            
+            const selectedOption = value ? options[0] : options[1];
+            selectedOption.classList.add('selected');
+        }
+
+        function createOrderingTask(task, index) {
+            const container = document.createElement('div');
+            container.className = 'ordering-mobile';
+            
+            const shuffledItems = shuffleArray([...task.items]);
+            shuffledItems.forEach((item, itemIndex) => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'ordering-item';
+                itemDiv.draggable = true;
+                itemDiv.innerHTML = `
+                    <div class="order-number">${itemIndex + 1}</div>
+                    <div>${item}</div>
+                `;
+                
+                itemDiv.ondragstart = (e) => {
+                    e.dataTransfer.setData('text/plain', itemIndex);
+                    itemDiv.classList.add('dragging');
+                };
+                
+                itemDiv.ondragend = () => {
+                    itemDiv.classList.remove('dragging');
+                };
+                
+                itemDiv.ondragover = (e) => e.preventDefault();
+                itemDiv.ondrop = (e) => {
+                    e.preventDefault();
+                    const fromIndex = parseInt(e.dataTransfer.getData('text/plain'));
+                    const toIndex = itemIndex;
+                    
+                    if (fromIndex !== toIndex) {
+                        const items = Array.from(container.querySelectorAll('.ordering-item'));
+                        const fromElement = items[fromIndex];
+                        const toElement = items[toIndex];
+                        
+                        container.insertBefore(fromElement, toElement);
+                        
+                        // Обновляем номера
+                        items.forEach((item, idx) => {
+                            item.querySelector('.order-number').textContent = idx + 1;
+                        });
+                        
+                        // Сохраняем порядок
+                        currentTasks[index].userAnswer = Array.from(container.querySelectorAll('.ordering-item'))
+                            .map(item => shuffledItems.indexOf(item.querySelector('div:last-child').textContent));
+                    }
+                };
+                
+                container.appendChild(itemDiv);
+            });
+            
+            return container;
+        }
+
+        // ПРОВЕРКА ОТВЕТОВ И РЕЗУЛЬТАТЫ
+        function checkAnswers() {
+            let allChecked = true;
+            
+            currentTasks.forEach((task, index) => {
+                const isCorrect = checkTaskAnswer(task, index);
+                const taskElement = document.querySelector(`#tasksContainer .task-card:nth-child(${index + 1})`);
+                
+                if (isCorrect !== undefined) {
+                    taskElement.classList.add(isCorrect ? 'correct' : 'incorrect');
+                    
+                    // Показываем обратную связь
+                    const feedback = document.createElement('div');
+                    feedback.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
+                    feedback.innerHTML = `<strong>${isCorrect ? '✅ Верно!' : '❌ Неверно!'}</strong> ${task.explanation}`;
+                    taskElement.appendChild(feedback);
+                } else {
+                    allChecked = false;
+                    taskElement.classList.remove('correct', 'incorrect');
+                }
+            });
+            
+            if (!allChecked) {
+                alert('Пожалуйста, ответьте на все вопросы перед проверкой.');
+            }
+        }
+
+        function checkTaskAnswer(task, index) {
+            if (task.userAnswer === undefined) return undefined;
+            
+            switch (task.type) {
+                case 'single':
+                    return task.userAnswer === task.correct;
+                case 'multiple':
+                    return arraysEqual(task.userAnswer.sort(), task.correct.sort());
+                case 'input':
+                    return task.correct.some(correctAnswer => 
+                        task.userAnswer.includes(correctAnswer.toLowerCase())
+                    );
+                case 'matching-mobile':
+                    return arraysEqual(task.userAnswer, task.correct);
+                case 'true_false':
+                    return task.userAnswer === task.correct;
+                case 'ordering-mobile':
+                    return arraysEqual(task.userAnswer, task.correctOrder);
+                default:
+                    return false;
+            }
+        }
+
+        function arraysEqual(a, b) {
+            if (!a || !b) return false;
+            return JSON.stringify(a) === JSON.stringify(b);
+        }
+
+        function showResults() {
+            document.getElementById('tasksSection').style.display = 'none';
+            document.getElementById('resultsSection').style.display = 'block';
+            
+            evaluateResults();
+        }
+
+        function evaluateResults() {
+            let totalScore = 0;
+            let maxPossibleScore = 0;
+            let correctAnswers = 0;
+            
+            currentTasks.forEach((task, index) => {
+                maxPossibleScore += task.points || 10;
+                const isCorrect = checkTaskAnswer(task, index);
+                
+                if (isCorrect) {
+                    totalScore += task.points || 10;
+                    correctAnswers++;
+                }
+            });
+            
+            const percentage = Math.round((totalScore / maxPossibleScore) * 100);
+            showFinalResults(percentage, totalScore, maxPossibleScore, correctAnswers, questionsCount);
+        }
+
+        function showFinalResults(percentage, score, maxScore, correctCount, totalCount) {
+            const grade = calculateGrade(percentage);
+            
+            document.getElementById('scoreValue').textContent = `${percentage}%`;
+            document.getElementById('scoreDetails').textContent = 
+                `${correctCount}/${totalCount} заданий · ${score}/${maxScore} баллов`;
+            document.getElementById('gradeTitle').textContent = grade.title;
+            document.getElementById('gradeComment').textContent = grade.comment;
+            
+            // Анимация прогресса
+            setTimeout(() => {
+                document.querySelector('.score-circle').style.background = 
+                    `conic-gradient(var(--success) 0% ${percentage}%, var(--bg) ${percentage}% 100%)`;
+            }, 100);
+            
+            showTypeStatistics();
+        }
+
+        function calculateGrade(percentage) {
+            if (percentage >= 90) return {
+                title: "Отлично! 🎉",
+                comment: "Вы отлично усвоили тему психологического благополучия!"
+            };
+            if (percentage >= 75) return {
+                title: "Хорошо! 👍", 
+                comment: "Вы хорошо разбираетесь в основах психологического здоровья."
+            };
+            if (percentage >= 60) return {
+                title: "Удовлетворительно 👌",
+                comment: "Есть некоторые пробелы, но основы усвоены."
+            };
+            return {
+                title: "Нужно повторить 📚",
+                comment: "Рекомендуем изучить материал еще раз."
+            };
+        }
+
+        function showTypeStatistics() {
+            const typeStats = calculateTypeStatistics();
+            const statsElement = document.getElementById('typeStatistics');
+            
+            let statsHTML = '<div style="font-weight: 600; margin-bottom: 1rem;">Статистика по типам:</div>';
+            Object.keys(typeStats).forEach(type => {
+                const stat = typeStats[type];
+                const percentage = stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0;
+                statsHTML += `
+                    <div class="type-stat">
+                        <span class="type-name">${getTypeName(type)}</span>
+                        <span class="type-percentage">${percentage}%</span>
+                        <div class="type-bar">
+                            <div class="type-bar-fill" style="width: ${percentage}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            statsElement.innerHTML = statsHTML;
+        }
+
+        function calculateTypeStatistics() {
+            const stats = {};
+            
+            currentTasks.forEach((task, index) => {
+                const type = task.type;
+                if (!stats[type]) {
+                    stats[type] = { total: 0, correct: 0 };
+                }
+                stats[type].total++;
+                
+                if (checkTaskAnswer(task, index)) {
+                    stats[type].correct++;
+                }
+            });
+            
+            return stats;
+        }
+
+        function getTypeName(type) {
+            const names = {
+                'single': 'Одиночный выбор',
+                'multiple': 'Множественный выбор', 
+                'input': 'Ввод ответа',
+                'matching-mobile': 'Соответствие',
+                'true_false': 'Верно/Неверно',
+                'ordering-mobile': 'Упорядочивание'
+            };
+            return names[type] || type;
+        }
+
+        // ФУНКЦИИ УПРАВЛЕНИЯ УРОКОМ
+        function restartLesson() {
+            currentTasks = selectRandomTasks();
+            questionsCount = currentTasks.length;
+            currentTaskIndex = 0;
+            
+            document.getElementById('resultsSection').style.display = 'none';
+            document.getElementById('tasksSection').style.display = 'block';
+            
+            updateQuestionsCounter();
+            renderTasks();
+            updateProgressBar();
+        }
+
+        function showTheory() {
+            document.getElementById('resultsSection').style.display = 'none';
+            document.getElementById('theorySection').style.display = 'block';
+        }
+
+        // ИНИЦИАЛИЗАЦИЯ
+        document.addEventListener('DOMContentLoaded', function() {
+            updateQuestionsCounter();
+        });
+    </script>
+</body>
+</html>
